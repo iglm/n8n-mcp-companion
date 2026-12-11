@@ -1,0 +1,93 @@
+{
+  "name": "SYNTHETIC example - not a real workflow",
+  "nodes": [
+    {
+      "id": "a1",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "parameters": {
+        "path": "synthetic-hook",
+        "authentication": "headerAuth"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "synthetic-cred-1",
+          "name": "Synthetic Header Auth"
+        }
+      },
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "b2",
+      "name": "Call API",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "url": "https://example.invalid/api",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer SYNTHETIC-FAKE-TOKEN-0000"
+            },
+            {
+              "name": "X-Api-Key",
+              "value": "sk-syntheticfake0000000000"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "synthetic-cred-1",
+          "name": "Synthetic Header Auth"
+        }
+      },
+      "typeVersion": 4.5,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "c3",
+      "name": "Set",
+      "type": "n8n-nodes-base.set",
+      "parameters": {
+        "password": "synthetic-fake-password"
+      },
+      "typeVersion": 3.5,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Call API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call API": {
+      "main": [
+        [
+          {
+            "node": "Set",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
