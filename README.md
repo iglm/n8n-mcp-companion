@@ -11,10 +11,12 @@ Author: Lucas Mateo Tabares Franco. License: MIT (see `LICENSE`).
 Before an AI assistant (or a human) reads a workflow export, you usually want
 three things without touching production:
 
-1. **Inventory** — which node types, credential *types* and triggers are in
+1. **Inventory** — which node types (with their exact `typeVersion`s, for
+   version-compatibility audits), credential *types* and triggers are in
    the export, counted, with no secret values.
-2. **Validation** — structural problems (missing node type, duplicate node
-   names/ids, connections pointing at unknown nodes, malformed JSON shape)
+2. **Validation** — structural problems (missing node type, `typeVersion`
+   or `position`, duplicate node names/ids, connections pointing at
+   unknown nodes, malformed JSON shape)
    reported before anything is imported anywhere.
 3. **Credential redaction** — a copy of the workflow with secret-looking
    values replaced by `[REDACTED]`, safe to paste into an issue, a PR
