@@ -34,6 +34,7 @@ def inventory(data):
     """Count node types, credential types and triggers; never emit values."""
     workflows = _workflows(data)
     node_types, cred_types, triggers = Counter(), Counter(), Counter()
+    node_type_versions = Counter()
     total_nodes = 0
     for wf in workflows:
         if not isinstance(wf, dict):
@@ -44,6 +45,10 @@ def inventory(data):
             total_nodes += 1
             ntype = node.get("type") or "<missing>"
             node_types[ntype] += 1
+            # Version-compatibility audit (upstream #549/#1264): which exact
+            # node schema versions an export pins, counted, no values.
+            version = node.get("typeVersion")
+            node_type_versions[f"{ntype}@{version if version is not None else '<missing>'}"] += 1
             if "trigger" in ntype.lower() or ntype.endswith("webhook"):
                 triggers[ntype] += 1
             creds = node.get("credentials") or {}
@@ -54,6 +59,7 @@ def inventory(data):
         "workflows": len(workflows),
         "nodes": total_nodes,
         "node_types": dict(sorted(node_types.items())),
+        "node_type_versions": dict(sorted(node_type_versions.items())),
         "credential_types": dict(sorted(cred_types.items())),
         "triggers": dict(sorted(triggers.items())),
     }
@@ -80,6 +86,12 @@ def validate(data):
                 continue
             if not node.get("type"):
                 problems.append(f"{label}.nodes[{ni}] ({node.get('name','?')}): missing 'type'")
+            # Upstream validate_workflow rejects exports without these
+            # (see FRICTIONS.md #2); flag them offline before import.
+            if node.get("typeVersion") is None:
+                problems.append(f"{label}.nodes[{ni}] ({node.get('name','?')}): missing 'typeVersion'")
+            if not isinstance(node.get("position"), (list, tuple)):
+                problems.append(f"{label}.nodes[{ni}] ({node.get('name','?')}): missing 'position'")
             if node.get("name"):
                 names[node["name"]] += 1
             if node.get("id"):
