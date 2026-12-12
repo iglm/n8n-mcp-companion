@@ -13,6 +13,8 @@ class TestInventory(unittest.TestCase):
         self.assertEqual(inv["credential_types"], {"httpHeaderAuth": 2})
         self.assertIn("n8n-nodes-base.webhook", inv["triggers"])
         self.assertNotIn("SYNTHETIC", json.dumps(inv))
+        self.assertEqual(inv["node_type_versions"]["n8n-nodes-base.webhook@2.3"], 1)
+        self.assertEqual(inv["node_type_versions"]["n8n-nodes-base.httpRequest@4.5"], 1)
 
     def test_api_list_shape(self):
         self.assertEqual(inventory({"data": [EXAMPLE, EXAMPLE]})["workflows"], 2)
@@ -29,6 +31,21 @@ class TestValidate(unittest.TestCase):
         for needle in ["missing 'type'", "duplicate node name",
                        "duplicate node id", "unknown node"]:
             self.assertIn(needle, problems)
+
+    def test_missing_type_version_and_position_flagged(self):
+        # Upstream validate_workflow requires both; catch it offline.
+        wf = {"nodes": [{"name": "A", "type": "x", "id": "1"}],
+              "connections": {}}
+        problems = "\n".join(validate(wf))
+        self.assertIn("missing 'typeVersion'", problems)
+        self.assertIn("missing 'position'", problems)
+        # An expression value is present, not empty (upstream #1037):
+        # structural validation must not flag it.
+        ok = {"nodes": [{"name": "A", "type": "x", "id": "1",
+                         "typeVersion": 1, "position": [0, 0],
+                         "parameters": {"title": "={{ $json.title }}"}}],
+              "connections": {}}
+        self.assertEqual(validate(ok), [])
 
 class TestRedact(unittest.TestCase):
     def test_no_synthetic_secret_survives(self):
