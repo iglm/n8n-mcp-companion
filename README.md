@@ -54,15 +54,6 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 All fixtures are synthetic; no real workflow or credential is used anywhere
 in this repository.
 
+---
 
-## Estado, uso y privacidad (revisión 2026-12-13)
-
-**Qué hace:** Offline inventory, validation and credential redaction for exported n8n workflow JSON, companion to czlonkowski/n8n-mcp. No network, no credentials.
-
-**Estado:** activo y en mantenimiento por la casa; revisión de documentación del 2026-12-13.
-
-**Uso:** seguir *Usage*; trabaja sin red sobre JSON exportado y redacta credenciales antes de compartir.
-
-**Privacidad:** sin claves, tokens, credenciales ni datos personales u operativos privados en este README; los secretos viven fuera del repositorio, en el almacén seguro.
-
-**Autor:** Lucas Mateo Tabares Franco.
+*Cierre (revisión 2026-12-13): activo y en mantenimiento por la casa. Uso: seguir Usage; trabaja sin red sobre JSON exportado y redacta credenciales antes de compartir. Sin claves, tokens ni datos privados en este README; los secretos viven fuera del repositorio, en el almacén seguro. Autor: Lucas Mateo Tabares Franco.*
