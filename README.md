@@ -54,6 +54,28 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 All fixtures are synthetic; no real workflow or credential is used anywhere
 in this repository.
 
+
+## Structure
+
+```text
+src/n8n_mcp_companion/   inventory, validation and redaction (stdlib only)
+examples/                synthetic workflow export for trying it out
+tests/                   unittest suite, synthetic fixtures only
+```
+
+## Status
+
+Active companion, maintained alongside real use. It stays offline by
+design: if a workflow cannot be checked from its exported JSON, that is
+reported as a limit instead of reaching for credentials or a live
+instance.
+
+## Credit and license
+
+MIT. Author: **Lucas Mateo Tabares Franco**. Origin credit:
+[czlonkowski/n8n-mcp](https://github.com/czlonkowski/n8n-mcp) (MIT), the
+project this companion sits beside; no code is copied from it.
+
 ---
 
 *Cierre (revisión 2026-12-13): activo y en mantenimiento por la casa. Uso: seguir Usage; trabaja sin red sobre JSON exportado y redacta credenciales antes de compartir. Sin claves, tokens ni datos privados en este README; los secretos viven fuera del repositorio, en el almacén seguro. Autor: Lucas Mateo Tabares Franco.*
