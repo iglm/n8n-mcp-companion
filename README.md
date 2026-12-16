@@ -79,3 +79,37 @@ project this companion sits beside; no code is copied from it.
 ---
 
 *Cierre (revisión 2026-12-13): activo y en mantenimiento por la casa. Uso: seguir Usage; trabaja sin red sobre JSON exportado y redacta credenciales antes de compartir. Sin claves, tokens ni datos privados en este README; los secretos viven fuera del repositorio, en el almacén seguro. Autor: Lucas Mateo Tabares Franco.*
+
+<!-- donaciones-lucas-mateo -->
+## Apoya este proyecto
+
+Este proyecto es gratuito y de código abierto bajo su licencia, y seguirá siéndolo. Si te resulta útil y quieres apoyar el trabajo de Lucas Mateo Tabares Franco, puedes hacer una donación voluntaria. Donar no es requisito para usarlo, no compra funciones ni soporte, y no cambia la licencia.
+
+- **Binance Pay ID (UID de Binance):** `73300140`
+
+<details>
+<summary>Donación con criptomonedas</summary>
+
+- **USDT (red BEP20 / BNB Smart Chain):** `0x21a82b85832c9bd69f09481ade36322aff25d125`
+- **BTC (red Bitcoin):** `16QGQmpUQBnkSLtwcQQk8oYvLP9Er6EJQT`
+- **TRX (red Tron / TRC20; depósito mínimo >0,99 TRX):** `TT3zts896npdPcZgv8wTtJRQV7TJzSxaxv`
+
+Usa únicamente la red indicada para cada activo; enviar por otra red puede causar la pérdida de los fondos.
+</details>
+
+<!-- donaciones-lucas-mateo -->
+## Support this project
+
+This project is free and open source under its license, and it will stay that way. If you find it useful and want to support the work of Lucas Mateo Tabares Franco, you may make a voluntary donation. Donating is not required to use it, does not buy features or support, and does not change the license.
+
+- **Binance Pay ID (Binance UID):** `73300140`
+
+<details>
+<summary>Cryptocurrency donation</summary>
+
+- **USDT (BEP20 / BNB Smart Chain network):** `0x21a82b85832c9bd69f09481ade36322aff25d125`
+- **BTC (Bitcoin network):** `16QGQmpUQBnkSLtwcQQk8oYvLP9Er6EJQT`
+- **TRX (Tron / TRC20 network; minimum deposit >0.99 TRX):** `TT3zts896npdPcZgv8wTtJRQV7TJzSxaxv`
+
+Use only the network shown for each asset; sending on another network may cause loss of funds.
+</details>
