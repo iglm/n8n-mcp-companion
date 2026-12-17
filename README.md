@@ -1,28 +1,20 @@
 # n8n-mcp-companion
 
-Offline, dependency-free companion for working safely with exported n8n
-workflow JSON alongside [czlonkowski/n8n-mcp](https://github.com/czlonkowski/n8n-mcp)
-(MIT). It never connects to an n8n instance and never needs credentials.
+**Idiomas / Languages:** [Español](README.md) · [English](README.en.md) · [中文（简体）](README.zh-CN.md) · [Português](README.pt.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Русский](README.ru.md) · [हिन्दी](README.hi.md)
 
-Author: Lucas Mateo Tabares Franco. License: MIT (see `LICENSE`).
+Companion sin conexión y sin dependencias para trabajar de forma segura con JSON de flujos n8n exportados junto a [czlonkowski/n8n-mcp](https://github.com/czlonkowski/n8n-mcp) (MIT). Nunca se conecta a una instancia de n8n y nunca necesita credenciales.
 
-## Why
+Autor: Lucas Mateo Tabares Franco. Licencia: MIT (ver `LICENSE`).
 
-Before an AI assistant (or a human) reads a workflow export, you usually want
-three things without touching production:
+## Por qué
 
-1. **Inventory** — which node types, credential *types*, triggers and tags
-   are in the export, counted, with no secret values; plus counts of Code
-   nodes, crypto-in-Code nodes, expression-bearing nodes and malformed
-   workflows (upstream issues #762/#1037/#401, adopted 2026-12-12).
-2. **Validation** — structural problems (missing node type, duplicate node
-   names/ids, connections pointing at unknown nodes, malformed JSON shape)
-   reported before anything is imported anywhere.
-3. **Credential redaction** — a copy of the workflow with secret-looking
-   values replaced by `[REDACTED]`, safe to paste into an issue, a PR
-   description or a chat.
+Antes de que un asistente de IA (o un humano) lea una exportación de flujo, normalmente quieres tres cosas sin tocar producción:
 
-## Usage
+1. **Inventario** — qué tipos de nodo, *tipos* de credencial, disparadores y etiquetas hay en la exportación, contados, sin valores secretos; además conteos de nodos Code, nodos crypto-in-Code, nodos con expresiones y flujos malformados (issues upstream #762/#1037/#401, adoptado 2026-12-12).
+2. **Validación** — problemas estructurales (tipo de nodo faltante, nombres/ids de nodo duplicados, conexiones que apuntan a nodos desconocidos, forma JSON malformada) reportados antes de importar nada en ningún sitio.
+3. **Redacción de credenciales** — una copia del flujo con valores que parecen secretos reemplazados por `[REDACTED]`, segura para pegar en un issue, una descripción de PR o un chat.
+
+## Uso
 
 ```bash
 python3 -m n8n_mcp_companion inventory examples/synthetic-workflow.json
@@ -31,31 +23,23 @@ python3 -m n8n_mcp_companion redact    examples/synthetic-workflow.json -o /tmp/
 # run from src/ on PYTHONPATH, or: PYTHONPATH=src python3 -m n8n_mcp_companion ...
 ```
 
-Exit codes: `0` ok, `1` validation problems found, `2` unreadable input.
+Códigos de salida: `0` ok, `1` problemas de validación encontrados, `2` entrada ilegible.
 
-## Safety model
+## Modelo de seguridad
 
-- Input is a local file only. No network, no n8n API, no environment secrets.
-- Redaction is key-based (`api_key`, `token`, `password`, `secret`,
-  `authorization`, `private_key`, …) plus value patterns (`Bearer …`,
-  `sk-…`, long hex/base64 assigned to a secret-looking key). Credential
-  *references* in n8n exports (`{"id": …, "name": …}` under `credentials`)
-  keep their type and name so the inventory stays useful; only secret
-  values are removed.
-- Redaction is a safety net, not a guarantee: review the output before
-  sharing. When in doubt, do not share the export.
+- La entrada es solo un archivo local. Sin red, sin API de n8n, sin secretos de entorno.
+- La redacción es por clave (`api_key`, `token`, `password`, `secret`, `authorization`, `private_key`, …) más patrones de valor (`Bearer …`, `sk-…`, hex/base64 largo asignado a una clave que parece secreta). Las *referencias* de credencial en exportaciones n8n (`{"id": …, "name": …}` bajo `credentials`) conservan su tipo y nombre para que el inventario siga siendo útil; solo se eliminan los valores secretos.
+- La redacción es una red de seguridad, no una garantía: revisa la salida antes de compartir. Ante la duda, no compartas la exportación.
 
-## Tests
+## Pruebas
 
 ```bash
 PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
-All fixtures are synthetic; no real workflow or credential is used anywhere
-in this repository.
+Todos los fixtures son sintéticos; ningún flujo ni credencial real se usa en ninguna parte de este repositorio.
 
-
-## Structure
+## Estructura
 
 ```text
 src/n8n_mcp_companion/   inventory, validation and redaction (stdlib only)
@@ -63,22 +47,17 @@ examples/                synthetic workflow export for trying it out
 tests/                   unittest suite, synthetic fixtures only
 ```
 
-## Status
+## Estado
 
-Active companion, maintained alongside real use. It stays offline by
-design: if a workflow cannot be checked from its exported JSON, that is
-reported as a limit instead of reaching for credentials or a live
-instance.
+Companion activo, mantenido junto al uso real. Permanece sin conexión por diseño: si un flujo no puede verificarse desde su JSON exportado, eso se reporta como límite en lugar de recurrir a credenciales o a una instancia en vivo.
 
-## Credit and license
+## Crédito y licencia
 
-MIT. Author: **Lucas Mateo Tabares Franco**. Origin credit:
-[czlonkowski/n8n-mcp](https://github.com/czlonkowski/n8n-mcp) (MIT), the
-project this companion sits beside; no code is copied from it.
+MIT. Autor: **Lucas Mateo Tabares Franco**. Crédito de origen: [czlonkowski/n8n-mcp](https://github.com/czlonkowski/n8n-mcp) (MIT), el proyecto junto al que se sienta este companion; no se copia código de él.
 
 ---
 
-*Cierre (revisión 2026-12-13): activo y en mantenimiento por la casa. Uso: seguir Usage; trabaja sin red sobre JSON exportado y redacta credenciales antes de compartir. Sin claves, tokens ni datos privados en este README; los secretos viven fuera del repositorio, en el almacén seguro. Autor: Lucas Mateo Tabares Franco.*
+*Cierre (revisión 2026-12-13): activo y en mantenimiento por la casa. Uso: seguir Uso; trabaja sin red sobre JSON exportado y redacta credenciales antes de compartir. Sin claves, tokens ni datos privados en este README; los secretos viven fuera del repositorio, en el almacén seguro. Autor: Lucas Mateo Tabares Franco.*
 
 <!-- donaciones-lucas-mateo -->
 ## Apoya este proyecto
@@ -95,21 +74,4 @@ Este proyecto es gratuito y de código abierto bajo su licencia, y seguirá sié
 - **TRX (red Tron / TRC20; depósito mínimo >0,99 TRX):** `TT3zts896npdPcZgv8wTtJRQV7TJzSxaxv`
 
 Usa únicamente la red indicada para cada activo; enviar por otra red puede causar la pérdida de los fondos.
-</details>
-
-<!-- donaciones-lucas-mateo -->
-## Support this project
-
-This project is free and open source under its license, and it will stay that way. If you find it useful and want to support the work of Lucas Mateo Tabares Franco, you may make a voluntary donation. Donating is not required to use it, does not buy features or support, and does not change the license.
-
-- **Binance Pay ID (Binance UID):** `73300140`
-
-<details>
-<summary>Cryptocurrency donation</summary>
-
-- **USDT (BEP20 / BNB Smart Chain network):** `0x21a82b85832c9bd69f09481ade36322aff25d125`
-- **BTC (Bitcoin network):** `16QGQmpUQBnkSLtwcQQk8oYvLP9Er6EJQT`
-- **TRX (Tron / TRC20 network; minimum deposit >0.99 TRX):** `TT3zts896npdPcZgv8wTtJRQV7TJzSxaxv`
-
-Use only the network shown for each asset; sending on another network may cause loss of funds.
 </details>
